@@ -48,7 +48,9 @@ const io = {
     sh('git', [...ID, 'commit', '-q', '-m', change.message]);
     return git('rev-parse', 'HEAD');
   },
-  findPr: (branch) => api(`repos/${REPO}/pulls?state=all&head=KarthickAthlet:${branch}`)[0]?.number ?? null,
+  // open PRs only: a PR this attempt opened before an interruption is still open (the script
+  // closes PRs only when an attempt ends); a closed PR from an aborted run never matches
+  findPr: (branch) => api(`repos/${REPO}/pulls?state=open&head=KarthickAthlet:${branch}`)[0]?.number ?? null,
   openPr: (branch, title, body) => api(`repos/${REPO}/pulls`, '-f', `title=${title}`, '-f', `head=${branch}`, '-f', 'base=main', '-f', `body=${body}`).number,
   prHeadSha: (n) => api(`repos/${REPO}/pulls/${n}`).head.sha,
   closePr: (n) => { try { sh('gh', ['api', '-X', 'PATCH', `repos/${REPO}/pulls/${n}`, '-f', 'state=closed']); } catch { /* already closed */ } },
