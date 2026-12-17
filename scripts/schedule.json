@@ -1,0 +1,1199 @@
+{
+ "seed": "random.Random(20261217).shuffle(measured)",
+ "smokeScans": 19,
+ "measuredScans": 300,
+ "smoke": [
+  {
+   "id": "smoke-C-1",
+   "phase": "smoke",
+   "scenario": "C",
+   "rule": "control",
+   "n": 1
+  },
+  {
+   "id": "smoke-RF-image-alt",
+   "phase": "smoke",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 1
+  },
+  {
+   "id": "smoke-RF-button-name",
+   "phase": "smoke",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 1
+  },
+  {
+   "id": "smoke-RF-label",
+   "phase": "smoke",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 1
+  },
+  {
+   "id": "smoke-RF-target-size",
+   "phase": "smoke",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 1
+  },
+  {
+   "id": "smoke-RF-missing-title",
+   "phase": "smoke",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 1
+  },
+  {
+   "id": "smoke-RF-missing-h1",
+   "phase": "smoke",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 1
+  },
+  {
+   "id": "smoke-RF-robots-noindex",
+   "phase": "smoke",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 1
+  },
+  {
+   "id": "smoke-X1-image-alt",
+   "phase": "smoke",
+   "scenario": "X1",
+   "rule": "image-alt",
+   "n": 1
+  },
+  {
+   "id": "smoke-X2-image-alt",
+   "phase": "smoke",
+   "scenario": "X2",
+   "rule": "image-alt",
+   "n": 1
+  }
+ ],
+ "measured": [
+  {
+   "id": "X1-image-alt-3",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "image-alt",
+   "n": 3
+  },
+  {
+   "id": "X2-missing-h1-4",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "missing-h1",
+   "n": 4
+  },
+  {
+   "id": "X2-target-size-4",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "target-size",
+   "n": 4
+  },
+  {
+   "id": "RF-missing-title-3",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 3
+  },
+  {
+   "id": "RF-button-name-5",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 5
+  },
+  {
+   "id": "RF-missing-title-4",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 4
+  },
+  {
+   "id": "X1-target-size-2",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "target-size",
+   "n": 2
+  },
+  {
+   "id": "X2-missing-title-5",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "missing-title",
+   "n": 5
+  },
+  {
+   "id": "C-1",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 1
+  },
+  {
+   "id": "RF-button-name-1",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 1
+  },
+  {
+   "id": "X2-missing-h1-1",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "missing-h1",
+   "n": 1
+  },
+  {
+   "id": "RF-target-size-4",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 4
+  },
+  {
+   "id": "X1-missing-title-2",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "missing-title",
+   "n": 2
+  },
+  {
+   "id": "X2-missing-title-2",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "missing-title",
+   "n": 2
+  },
+  {
+   "id": "RF-missing-title-2",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 2
+  },
+  {
+   "id": "C-15",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 15
+  },
+  {
+   "id": "X1-robots-noindex-1",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "robots-noindex",
+   "n": 1
+  },
+  {
+   "id": "RF-target-size-6",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 6
+  },
+  {
+   "id": "X2-robots-noindex-1",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "robots-noindex",
+   "n": 1
+  },
+  {
+   "id": "X2-robots-noindex-5",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "robots-noindex",
+   "n": 5
+  },
+  {
+   "id": "X1-button-name-4",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "button-name",
+   "n": 4
+  },
+  {
+   "id": "X2-missing-h1-5",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "missing-h1",
+   "n": 5
+  },
+  {
+   "id": "RF-image-alt-7",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 7
+  },
+  {
+   "id": "RF-missing-title-9",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 9
+  },
+  {
+   "id": "X2-button-name-4",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "button-name",
+   "n": 4
+  },
+  {
+   "id": "C-6",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 6
+  },
+  {
+   "id": "C-10",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 10
+  },
+  {
+   "id": "C-17",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 17
+  },
+  {
+   "id": "RF-missing-h1-5",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 5
+  },
+  {
+   "id": "RF-target-size-8",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 8
+  },
+  {
+   "id": "X1-target-size-3",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "target-size",
+   "n": 3
+  },
+  {
+   "id": "RF-target-size-1",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 1
+  },
+  {
+   "id": "C-16",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 16
+  },
+  {
+   "id": "RF-image-alt-10",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 10
+  },
+  {
+   "id": "X2-missing-title-3",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "missing-title",
+   "n": 3
+  },
+  {
+   "id": "X2-button-name-5",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "button-name",
+   "n": 5
+  },
+  {
+   "id": "RF-button-name-4",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 4
+  },
+  {
+   "id": "C-19",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 19
+  },
+  {
+   "id": "X1-button-name-1",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "button-name",
+   "n": 1
+  },
+  {
+   "id": "RF-missing-h1-4",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 4
+  },
+  {
+   "id": "X2-label-4",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "label",
+   "n": 4
+  },
+  {
+   "id": "X1-image-alt-2",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "image-alt",
+   "n": 2
+  },
+  {
+   "id": "C-8",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 8
+  },
+  {
+   "id": "C-20",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 20
+  },
+  {
+   "id": "X1-label-5",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "label",
+   "n": 5
+  },
+  {
+   "id": "RF-image-alt-1",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 1
+  },
+  {
+   "id": "X2-image-alt-2",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "image-alt",
+   "n": 2
+  },
+  {
+   "id": "RF-button-name-10",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 10
+  },
+  {
+   "id": "X1-image-alt-5",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "image-alt",
+   "n": 5
+  },
+  {
+   "id": "C-12",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 12
+  },
+  {
+   "id": "X2-button-name-1",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "button-name",
+   "n": 1
+  },
+  {
+   "id": "RF-button-name-2",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 2
+  },
+  {
+   "id": "RF-robots-noindex-9",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 9
+  },
+  {
+   "id": "RF-image-alt-5",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 5
+  },
+  {
+   "id": "X1-button-name-3",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "button-name",
+   "n": 3
+  },
+  {
+   "id": "RF-missing-h1-1",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 1
+  },
+  {
+   "id": "X1-robots-noindex-5",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "robots-noindex",
+   "n": 5
+  },
+  {
+   "id": "X1-robots-noindex-3",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "robots-noindex",
+   "n": 3
+  },
+  {
+   "id": "X2-image-alt-5",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "image-alt",
+   "n": 5
+  },
+  {
+   "id": "X2-image-alt-3",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "image-alt",
+   "n": 3
+  },
+  {
+   "id": "RF-missing-title-5",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 5
+  },
+  {
+   "id": "C-3",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 3
+  },
+  {
+   "id": "RF-robots-noindex-7",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 7
+  },
+  {
+   "id": "RF-label-7",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 7
+  },
+  {
+   "id": "RF-image-alt-3",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 3
+  },
+  {
+   "id": "X1-missing-title-4",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "missing-title",
+   "n": 4
+  },
+  {
+   "id": "C-4",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 4
+  },
+  {
+   "id": "RF-missing-h1-3",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 3
+  },
+  {
+   "id": "RF-robots-noindex-6",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 6
+  },
+  {
+   "id": "X2-button-name-2",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "button-name",
+   "n": 2
+  },
+  {
+   "id": "X2-label-3",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "label",
+   "n": 3
+  },
+  {
+   "id": "C-13",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 13
+  },
+  {
+   "id": "RF-robots-noindex-2",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 2
+  },
+  {
+   "id": "X2-image-alt-1",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "image-alt",
+   "n": 1
+  },
+  {
+   "id": "RF-missing-h1-6",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 6
+  },
+  {
+   "id": "RF-image-alt-4",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 4
+  },
+  {
+   "id": "X2-target-size-3",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "target-size",
+   "n": 3
+  },
+  {
+   "id": "X1-label-1",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "label",
+   "n": 1
+  },
+  {
+   "id": "RF-missing-h1-8",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 8
+  },
+  {
+   "id": "X1-missing-title-3",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "missing-title",
+   "n": 3
+  },
+  {
+   "id": "RF-button-name-7",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 7
+  },
+  {
+   "id": "X2-robots-noindex-4",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "robots-noindex",
+   "n": 4
+  },
+  {
+   "id": "RF-missing-title-10",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 10
+  },
+  {
+   "id": "RF-missing-title-6",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 6
+  },
+  {
+   "id": "X1-image-alt-4",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "image-alt",
+   "n": 4
+  },
+  {
+   "id": "RF-label-8",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 8
+  },
+  {
+   "id": "X1-missing-h1-3",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "missing-h1",
+   "n": 3
+  },
+  {
+   "id": "X2-target-size-1",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "target-size",
+   "n": 1
+  },
+  {
+   "id": "X1-missing-h1-1",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "missing-h1",
+   "n": 1
+  },
+  {
+   "id": "RF-robots-noindex-1",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 1
+  },
+  {
+   "id": "C-5",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 5
+  },
+  {
+   "id": "X2-label-1",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "label",
+   "n": 1
+  },
+  {
+   "id": "X2-label-5",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "label",
+   "n": 5
+  },
+  {
+   "id": "RF-missing-h1-2",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 2
+  },
+  {
+   "id": "X1-missing-h1-5",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "missing-h1",
+   "n": 5
+  },
+  {
+   "id": "X1-missing-title-5",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "missing-title",
+   "n": 5
+  },
+  {
+   "id": "X1-button-name-5",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "button-name",
+   "n": 5
+  },
+  {
+   "id": "C-7",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 7
+  },
+  {
+   "id": "RF-label-6",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 6
+  },
+  {
+   "id": "X1-missing-h1-2",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "missing-h1",
+   "n": 2
+  },
+  {
+   "id": "X1-missing-h1-4",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "missing-h1",
+   "n": 4
+  },
+  {
+   "id": "X1-missing-title-1",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "missing-title",
+   "n": 1
+  },
+  {
+   "id": "X2-label-2",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "label",
+   "n": 2
+  },
+  {
+   "id": "RF-button-name-3",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 3
+  },
+  {
+   "id": "X1-target-size-4",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "target-size",
+   "n": 4
+  },
+  {
+   "id": "X1-label-2",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "label",
+   "n": 2
+  },
+  {
+   "id": "X1-label-3",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "label",
+   "n": 3
+  },
+  {
+   "id": "RF-missing-title-7",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 7
+  },
+  {
+   "id": "RF-robots-noindex-8",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 8
+  },
+  {
+   "id": "X2-robots-noindex-3",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "robots-noindex",
+   "n": 3
+  },
+  {
+   "id": "X1-target-size-1",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "target-size",
+   "n": 1
+  },
+  {
+   "id": "X2-missing-title-4",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "missing-title",
+   "n": 4
+  },
+  {
+   "id": "RF-label-4",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 4
+  },
+  {
+   "id": "X2-missing-h1-2",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "missing-h1",
+   "n": 2
+  },
+  {
+   "id": "X1-button-name-2",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "button-name",
+   "n": 2
+  },
+  {
+   "id": "RF-robots-noindex-4",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 4
+  },
+  {
+   "id": "X2-image-alt-4",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "image-alt",
+   "n": 4
+  },
+  {
+   "id": "RF-target-size-7",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 7
+  },
+  {
+   "id": "RF-robots-noindex-10",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 10
+  },
+  {
+   "id": "RF-robots-noindex-3",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 3
+  },
+  {
+   "id": "RF-label-9",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 9
+  },
+  {
+   "id": "X1-robots-noindex-4",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "robots-noindex",
+   "n": 4
+  },
+  {
+   "id": "RF-missing-title-8",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 8
+  },
+  {
+   "id": "X1-image-alt-1",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "image-alt",
+   "n": 1
+  },
+  {
+   "id": "RF-target-size-2",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 2
+  },
+  {
+   "id": "RF-target-size-10",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 10
+  },
+  {
+   "id": "X2-button-name-3",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "button-name",
+   "n": 3
+  },
+  {
+   "id": "RF-image-alt-8",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 8
+  },
+  {
+   "id": "X1-robots-noindex-2",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "robots-noindex",
+   "n": 2
+  },
+  {
+   "id": "RF-label-2",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 2
+  },
+  {
+   "id": "RF-image-alt-6",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 6
+  },
+  {
+   "id": "RF-target-size-9",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 9
+  },
+  {
+   "id": "RF-button-name-8",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 8
+  },
+  {
+   "id": "RF-button-name-9",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 9
+  },
+  {
+   "id": "RF-label-3",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 3
+  },
+  {
+   "id": "RF-label-5",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 5
+  },
+  {
+   "id": "C-2",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 2
+  },
+  {
+   "id": "X2-missing-title-1",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "missing-title",
+   "n": 1
+  },
+  {
+   "id": "X2-robots-noindex-2",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "robots-noindex",
+   "n": 2
+  },
+  {
+   "id": "RF-image-alt-9",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 9
+  },
+  {
+   "id": "RF-label-1",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 1
+  },
+  {
+   "id": "RF-missing-h1-9",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 9
+  },
+  {
+   "id": "RF-label-10",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "label",
+   "n": 10
+  },
+  {
+   "id": "X2-missing-h1-3",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "missing-h1",
+   "n": 3
+  },
+  {
+   "id": "RF-missing-h1-10",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 10
+  },
+  {
+   "id": "X2-target-size-5",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "target-size",
+   "n": 5
+  },
+  {
+   "id": "RF-missing-h1-7",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-h1",
+   "n": 7
+  },
+  {
+   "id": "X1-target-size-5",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "target-size",
+   "n": 5
+  },
+  {
+   "id": "C-18",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 18
+  },
+  {
+   "id": "C-11",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 11
+  },
+  {
+   "id": "RF-target-size-3",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 3
+  },
+  {
+   "id": "C-9",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 9
+  },
+  {
+   "id": "RF-button-name-6",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "button-name",
+   "n": 6
+  },
+  {
+   "id": "X2-target-size-2",
+   "phase": "measured",
+   "scenario": "X2",
+   "rule": "target-size",
+   "n": 2
+  },
+  {
+   "id": "X1-label-4",
+   "phase": "measured",
+   "scenario": "X1",
+   "rule": "label",
+   "n": 4
+  },
+  {
+   "id": "C-14",
+   "phase": "measured",
+   "scenario": "C",
+   "rule": "control",
+   "n": 14
+  },
+  {
+   "id": "RF-missing-title-1",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "missing-title",
+   "n": 1
+  },
+  {
+   "id": "RF-target-size-5",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "target-size",
+   "n": 5
+  },
+  {
+   "id": "RF-robots-noindex-5",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "robots-noindex",
+   "n": 5
+  },
+  {
+   "id": "RF-image-alt-2",
+   "phase": "measured",
+   "scenario": "RF",
+   "rule": "image-alt",
+   "n": 2
+  }
+ ]
+}
