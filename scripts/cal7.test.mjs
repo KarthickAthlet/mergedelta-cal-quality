@@ -53,7 +53,7 @@ function world(opts = {}) {
       }
     },
     commitChange: (branch, parent) => { const sha = hex(); w.commits.add(sha); return sha; },
-    findPr: (branch) => w.prs.find((p) => p.branch === branch)?.n ?? null,
+    findPr: (branch) => w.prs.find((p) => p.branch === branch && p.open)?.n ?? null,
     openPr: (branch) => { const n = w.prs.length + 1; w.prs.push({ n, branch, open: true }); return n; },
     prHeadSha: (n) => w.remote[w.prs[n - 1].branch],
     closePr: (n) => { w.prs[n - 1].open = false; },
@@ -311,4 +311,13 @@ test('collection is bound to one main commit: a moved main stops the next cell f
   w.main = 'd'.repeat(40);
   await assert.rejects(runCell(w.io, state, cells.RF), /main moved from the collection baseline/);
   assert.equal(state.cells[cells.RF.id].attempts[0].pushes.length, 0, 'nothing was committed on the moved main');
+});
+
+test('a closed PR left on the same branch name by an aborted run is never taken as this attempt\'s PR', async () => {
+  const w = world(); w.runLog = w.io.runLog;
+  // an earlier, aborted run: PR #1 on the branch this attempt will use, closed
+  w.prs.push({ n: 1, branch: 'cal7/control/smoke-C-1-a1', open: false });
+  const state = { cells: {} };
+  assert.equal(await runCell(w.io, state, cells.C), 'collected');
+  assert.equal(state.cells[cells.C.id].attempts[0].pr, 2, 'a new PR was opened');
 });
