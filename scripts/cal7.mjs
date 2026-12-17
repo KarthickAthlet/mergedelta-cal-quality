@@ -33,7 +33,8 @@ const io = {
   iso: () => new Date().toISOString(),
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
   save: (s) => { mkdirSync(STATE_DIR, { recursive: true }); writeFileSync(STATE + '.tmp', JSON.stringify(s, null, 1) + '\n'); renameSync(STATE + '.tmp', STATE); },
-  mainSha: () => { git('fetch', '-q', 'origin', 'main'); return git('rev-parse', 'origin/main'); },
+  // an explicit refspec: a clone may have no default fetch refspec (e.g. one cloned while empty)
+  mainSha: () => { git('fetch', '-q', 'origin', '+refs/heads/main:refs/remotes/origin/main'); return git('rev-parse', 'refs/remotes/origin/main'); },
   remoteBranchSha: (branch) => { const out = git('ls-remote', 'origin', `refs/heads/${branch}`); return out === '' ? null : out.split(/\s+/)[0]; },
   hasCommit: (sha) => { try { git('cat-file', '-e', `${sha}^{commit}`); return true; } catch { return false; } },
   push: (branch, sha) => git('push', '-q', 'origin', `${sha}:refs/heads/${branch}`),
@@ -41,7 +42,7 @@ const io = {
     git('checkout', '-q', '-B', branch, parent);
     for (const [to, from] of Object.entries(change.copy ?? {})) writeFileSync(to, readFileSync(from));
     for (const [to, body] of Object.entries(change.write ?? {})) writeFileSync(to, body);
-    for (const f of change.fromMain ?? []) git('checkout', 'origin/main', '--', f);
+    for (const f of change.fromMain ?? []) git('checkout', 'refs/remotes/origin/main', '--', f);
     for (const f of change.remove ?? []) git('rm', '-q', f);
     git('add', '-A');
     sh('git', [...ID, 'commit', '-q', '-m', change.message]);
