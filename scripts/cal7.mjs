@@ -15,7 +15,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdtem
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { runCell, approvalProblems, smokeDigest, NeedsPerson } from './cal7-lib.mjs';
+import { runCell, approvalProblems, smokeDigest, fixtureProblems, fixtureIdentity, NeedsPerson } from './cal7-lib.mjs';
 
 const REPO = 'KarthickAthlet/mergedelta-cal-quality';
 const ID = ['-c', 'user.name=KarthickAthlet', '-c', 'user.email=15209477+KarthickAthlet@users.noreply.github.com'];
@@ -78,6 +78,10 @@ const io = {
 };
 
 const files = () => ({
+  fixtureProblems: fixtureProblems('.'),
+  identity: fixtureIdentity('.'),
+  head: git('rev-parse', 'HEAD'),
+  main: io.mainSha(),
   checksums: readFileSync('fixtures/CHECKSUMS.sha256', 'utf8'),
   schedule: readFileSync('scripts/schedule.json', 'utf8'),
   scanWorkflow: readFileSync('.github/workflows/mergedelta-scan.yml', 'utf8'),
@@ -97,12 +101,18 @@ async function main() {
   const phase = rest[rest.indexOf('--phase') + 1];
   const limit = rest.includes('--limit') ? Number(rest[rest.indexOf('--limit') + 1]) : Infinity;
   if (!['smoke', 'measured'].includes(phase)) throw new Error('--phase smoke|measured');
+  // every run: a clean checkout of exactly main, whose files match the frozen manifest
+  if (git('status', '--porcelain') !== '') throw new Error('working tree not clean');
+  const f = files();
+  if (f.head !== f.main) throw new Error(`this checkout is at ${f.head}, not main ${f.main}; check out main first`);
+  if (f.fixtureProblems.length > 0) throw new Error(`fixture doesn't match its manifest:\n- ${f.fixtureProblems.join('\n- ')}`);
+  if (state.baseline !== undefined && f.main !== state.baseline) throw new Error(`main moved from the collection baseline ${state.baseline} to ${f.main}`);
   if (phase === 'measured') {
     const approval = existsSync(APPROVAL) ? JSON.parse(readFileSync(APPROVAL, 'utf8')) : null;
-    const problems = approvalProblems(files(), state, schedule, approval);
+    const readEvidence = (cellId, n, push, name) => { const p = join(STATE_DIR, 'evidence', cellId, `a${n}`, `push${push}`, name); return existsSync(p) ? readFileSync(p, 'utf8') : null; };
+    const problems = approvalProblems(f, state, schedule, approval, readEvidence);
     if (problems.length > 0) throw new Error(`measured collection refused:\n- ${problems.join('\n- ')}`);
   }
-  if (git('status', '--porcelain') !== '') throw new Error('working tree not clean');
   let ran = 0;
   try {
     for (const cell of schedule[phase]) {

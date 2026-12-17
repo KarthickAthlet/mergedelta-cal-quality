@@ -8,6 +8,8 @@
 // a commit recorded as `committed` is pushed only if the remote branch doesn't have it yet;
 // a remote branch at a DIFFERENT commit stops the run for a person (never a force push).
 import { createHash } from 'node:crypto';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 export const STAGES = ['committed', 'pushed', 'pr-open', 'scanned', 'published', 'evidence', 'done'];
 export const MAX_REPLACEMENTS = 2;
@@ -133,7 +135,9 @@ export async function advancePush(io, state, cell, att, step) {
       const mb = parseMergeBase(log);
       if (mb === null) throw new NeedsPerson(`${cell.id}: failed-build scan logged no merge-base SHA`);
       const proof = io.buildAt(mb);
-      io.writeEvidence(cell.id, att.n, step.push, 'base-build.json', JSON.stringify(proof, null, 1) + '\n');
+      const proofText = JSON.stringify(proof, null, 1) + '\n';
+      io.writeEvidence(cell.id, att.n, step.push, 'base-build.json', proofText);
+      step.baseBuildSha256 = sha256(proofText);
       if (proof.exit !== 0 || Object.keys(proof.dist ?? {}).length === 0) throw new NeedsPerson(`${cell.id}: the independent build of merge-base ${mb} failed`);
       step.baseBuild = { mergeBase: mb, exit: proof.exit, dist: proof.dist };
     }
@@ -164,7 +168,13 @@ export async function runCell(io, state, cell) {
     for (let p = 1; p <= nPushes; p++) {
       let step = att.pushes[p - 1];
       if (step === undefined) {
-        const parent = p === 1 ? io.mainSha() : att.pushes[p - 2].sha;
+        let parent;
+        if (p === 1) {
+          // every cell branches from the one fixture commit; a moved main stops the run
+          parent = io.mainSha();
+          state.baseline ??= parent;
+          if (parent !== state.baseline) throw new NeedsPerson(`main moved from the collection baseline ${state.baseline} to ${parent}`);
+        } else parent = att.pushes[p - 2].sha;
         const sha = io.commitChange(att.branch, parent, changeFor(cell, p, io.iso()));
         step = { push: p, sha, parentSha: p === 1 ? null : parent, base: p === 1 ? parent : att.pushes[0].base, stage: 'committed', committedAt: io.iso() };
         att.pushes.push(step); io.save(state);
@@ -185,10 +195,48 @@ export async function runCell(io, state, cell) {
   }
 }
 
-/** The digest an approval must name: fixture checksums, schedule, workflows and smoke records. */
+/** Files whose contents define the fixture, beyond those listed in the checksum manifest. */
+export const IDENTITY_FILES = ['fixtures/CHECKSUMS.sha256', 'perf.config.json', 'scripts/schedule.json', '.github/workflows/mergedelta-scan.yml', '.github/workflows/mergedelta-publish.yml'];
+
+/**
+ * Recomputes every file listed in fixtures/CHECKSUMS.sha256 under `root` (a checkout of the
+ * fixture). A manifest that still matches itself proves nothing; the files must match it.
+ */
+export function fixtureProblems(root) {
+  const manifest = join(root, 'fixtures', 'CHECKSUMS.sha256');
+  if (!existsSync(manifest)) return ['fixtures/CHECKSUMS.sha256 missing'];
+  const problems = [];
+  const lines = readFileSync(manifest, 'utf8').split('\n').filter((l) => l.trim() !== '');
+  if (lines.length === 0) problems.push('fixtures/CHECKSUMS.sha256 is empty');
+  for (const line of lines) {
+    const m = /^([0-9a-f]{64})  (.+)$/.exec(line);
+    if (!m) { problems.push(`bad manifest line: ${line}`); continue; }
+    const f = join(root, m[2]);
+    if (!existsSync(f)) { problems.push(`${m[2]} missing`); continue; }
+    if (sha256(readFileSync(f)) !== m[1]) problems.push(`${m[2]} doesn't match fixtures/CHECKSUMS.sha256`);
+  }
+  for (const f of IDENTITY_FILES) if (!existsSync(join(root, f))) problems.push(`${f} missing`);
+  return problems;
+}
+
+/** The fixture's identity: a hash over the manifest AND every file it lists, plus the identity files. */
+export function fixtureIdentity(root) {
+  const h = createHash('sha256');
+  const files = new Set(IDENTITY_FILES);
+  for (const line of readFileSync(join(root, 'fixtures', 'CHECKSUMS.sha256'), 'utf8').split('\n')) {
+    const m = /^[0-9a-f]{64}  (.+)$/.exec(line);
+    if (m) files.add(m[1]);
+  }
+  for (const f of [...files].sort()) { h.update(f + '\0'); h.update(readFileSync(join(root, f))); h.update('\0'); }
+  return h.digest('hex');
+}
+
+/** The digest an approval must name: fixture, main commit, release and smoke records. */
 export function smokeDigest(files, state, schedule) {
   const smoke = schedule.smoke.map((c) => state.cells[c.id] ?? null);
   return {
+    fixtureCommit: state.baseline ?? null,
+    fixtureIdentity: files.identity,
     fixture: sha256(files.checksums),
     schedule: sha256(files.schedule),
     workflows: sha256(files.scanWorkflow + '\n' + files.publishWorkflow),
@@ -197,9 +245,19 @@ export function smokeDigest(files, state, schedule) {
   };
 }
 
-/** Why measured collection may not start yet; an empty list means it may. */
-export function approvalProblems(files, state, schedule, approval) {
-  const problems = [];
+/**
+ * Why measured collection may not start yet; an empty list means it may. `files.fixtureProblems`
+ * is fixtureProblems() of the checkout; `files.head` is that checkout's commit and `files.main`
+ * the remote main's. `readEvidence(cellId, attempt, push, name)` re-reads a saved evidence file
+ * (null when missing), so a deleted or edited log or base-build proof fails the gate.
+ */
+export function approvalProblems(files, state, schedule, approval, readEvidence) {
+  const problems = [...(files.fixtureProblems ?? [])];
+  if (state.baseline === undefined) problems.push('no collection baseline recorded');
+  else {
+    if (files.main !== state.baseline) problems.push(`main is at ${files.main}, not the smoke baseline ${state.baseline}`);
+    if (files.head !== state.baseline) problems.push(`this checkout is at ${files.head}, not the smoke baseline ${state.baseline}`);
+  }
   let scans = 0;
   for (const c of schedule.smoke) {
     const rec = state.cells[c.id];
@@ -209,9 +267,24 @@ export function approvalProblems(files, state, schedule, approval) {
     if (att.status !== 'collected' || att.pushes.length !== n) problems.push(`smoke cell ${c.id}: last attempt incomplete`);
     for (const s of att.pushes) {
       scans++;
-      if (s.stage !== 'done' || !s.scanRun || !s.publishRun || !s.logSha256) problems.push(`smoke cell ${c.id} push ${s.push}: evidence incomplete`);
+      if (s.stage !== 'done' || !s.scanRun || !s.publishRun || !s.logSha256) { problems.push(`smoke cell ${c.id} push ${s.push}: evidence incomplete`); continue; }
+      const log = readEvidence(c.id, att.n, s.push, 'scan.log.txt');
+      if (log === null) problems.push(`smoke cell ${c.id} push ${s.push}: saved scan log missing`);
+      else if (sha256(log) !== s.logSha256) problems.push(`smoke cell ${c.id} push ${s.push}: saved scan log changed`);
     }
-    if (c.scenario === 'X2' && !att.pushes[1]?.baseBuild) problems.push(`smoke cell ${c.id}: no independent base build`);
+    if (c.scenario === 'X2') {
+      const b = att.pushes[1];
+      if (!b?.baseBuild || !b.baseBuildSha256) problems.push(`smoke cell ${c.id}: no independent base build`);
+      else {
+        const proof = readEvidence(c.id, att.n, 2, 'base-build.json');
+        if (proof === null) problems.push(`smoke cell ${c.id}: saved base-build proof missing`);
+        else if (sha256(proof) !== b.baseBuildSha256) problems.push(`smoke cell ${c.id}: saved base-build proof changed`);
+        else {
+          const parsed = JSON.parse(proof);
+          if (parsed.exit !== 0 || parsed.mergeBase !== b.baseBuild.mergeBase || Object.keys(parsed.dist ?? {}).length === 0) problems.push(`smoke cell ${c.id}: base-build proof doesn't show a successful build of the merge-base`);
+        }
+      }
+    }
   }
   if (scans !== schedule.smokeScans) problems.push(`smoke scans recorded ${scans}, expected ${schedule.smokeScans}`);
   if (approval === null) { problems.push('no approval file'); return problems; }
