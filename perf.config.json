@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "path": "/",
+      "pageGroup": "home"
+    },
+    {
+      "path": "/form.html",
+      "pageGroup": "form"
+    },
+    {
+      "path": "/legacy.html",
+      "pageGroup": "legacy"
+    }
+  ],
+  "runs": 3,
+  "formFactor": "mobile",
+  "budgetFile": null,
+  "failOn": "budget",
+  "comment": "always",
+  "localBuild": {
+    "install": null,
+    "build": "node build.mjs",
+    "serve": {
+      "staticDir": "dist"
+    }
+  }
+}

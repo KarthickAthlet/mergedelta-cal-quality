@@ -1,0 +1,14 @@
+{
+  "rule": "target-size",
+  "area": "a11y",
+  "route": "/form.html",
+  "expected": [
+    {
+      "element": "#cal7-t1"
+    },
+    {
+      "element": "#cal7-t2"
+    }
+  ],
+  "note": "Each element must be reported as a new finding of this rule on /form.html. Page-level rules have one finding for the page."
+}
